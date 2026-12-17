@@ -1,4 +1,4 @@
-# Lab 00 - Welcome to the NYSF Cyber Challenge: What is a CTF?
+# Welcome to the NYSF Cyber Challenge: What is a CTF?
 
 **UNSW Canberra — Canberra School of Professional Studies**  
 **Audience:** Year 11 and 12 students (no cybersecurity experience needed)  
