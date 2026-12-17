@@ -1,0 +1,211 @@
+# Challenge 01 - Secret Message: Decode a Caesar Cipher
+
+## Estimated Time
+
+9–12 minutes (take longer if this is your first time decoding a message).
+
+---
+
+## Lab Purpose
+
+Learn how a simple code changes a message and why a cyber investigator must **check where evidence came from** before trusting it. You will inspect a radio message record, select the trustworthy message, decode two parts and submit a flag in CTFd.
+
+## Learning Objectives
+
+By the end, you will be able to:
+
+- Explain a **Caesar cipher** using an everyday example.
+- Move letters forwards and backwards through the alphabet.
+- Compare a message's time and channel with an independent register.
+- Recognise a misleading or unrelated record (a **decoy**).
+- Build a flag from two decoded fields without guessing.
+
+---
+
+## Learn - What is a Caesar cipher?
+
+A **cipher** changes a message so it looks different. In a Caesar cipher, every letter is moved by the same number of positions in the alphabet. It is named after Julius Caesar, who is traditionally associated with this type of substitution.
+
+For example, if we shift each letter **two places forwards**:
+
+| Original | C | A | T |
+|---|---|---|---|
+| +2 shift | E | C | V |
+
+So `CAT` becomes `ECV`. To **decrypt** (read the message), move each letter **two places backwards**. After `Z`, the alphabet wraps around to `A`, like a clock wrapping from 12 to 1.
+
+> [!note]
+> The Caesar cipher is a learning exercise. It is **not safe encryption** for real passwords or private messages.
+
+### Warm-up - Do this before the challenge
+
+Imagine a secret message `FDW` made by shifting forwards by 3. Move each letter **backwards** by 3.
+
+Record your answer in your notes. The warm-up is **not** the challenge flag.
+
+---
+
+## Scenario
+
+A fictional campus cyber team collected four radio transmissions. Only **one** is the approved training message. Your job is to verify its source, discover the correct shift, and decode it.
+
+## Where to Work
+
+Use **CTFd in the Skillable browser** and a text editor or spreadsheet viewer. A terminal and Python are **not required**.
+
+## Required Evidence
+
+| File | Why you need it |
+|---|---|
+| `case_brief.txt` | Tells you the target time and channel requirements |
+| `channel_register.csv` | Shows which channels have been verified |
+| `cipher_guide.txt` | Explains the shift and contains a clue |
+| `intercepted_transmissions.csv` | Contains the four encrypted messages |
+
+---
+
+# Task 1 - Open the Challenge and Download the Evidence
+
+1. Sign in to the **student** CTFd website.
+2. Select **Challenges → 01 — Secret Message**.
+3. Read the full mission before opening the evidence.
+4. Download **all four files**. Open the text files in Notepad, a text editor or an equivalent Skillable application.
+5. Keep the files open so that you can compare them.
+
+### Expected Result
+
+You can see a case brief, a channel list, a cipher explanation and a table of transmissions.
+
+---
+
+# Task 2 - Find the Correct Time and Channel
+
+1. Read `case_brief.txt` carefully.
+2. Underline or record the **required time** and **required channel**.
+3. Open `channel_register.csv`. A CSV is a table in which commas separate the columns.
+4. Find the channel from the brief and check its `review_status`.
+5. Open `intercepted_transmissions.csv`. Check which row matches **both** the approved channel and the required time.
+
+### What to record
+
+```text
+Required time (UTC):
+Required channel:
+Channel's review status:
+Why the other rows are not accepted:
+```
+
+> [!hint]
+> A message that looks readable after decoding is **not automatically reliable**. You still need evidence that it belongs to the training exercise.
+
+### Expected Result
+
+You have selected **one transmission**, with a reason based on the time and register.
+
+---
+
+# Task 3 - Work Out the Shift
+
+1. Open `cipher_guide.txt`.
+2. Read the example showing how letters change.
+3. Find the clue about an animal and its number of arms.
+4. Use that number as the Caesar shift.
+5. Remember that **decoding means shifting backwards**, not forwards.
+
+### What to record
+
+```text
+Clue from cipher guide:
+Number of places to shift:
+Direction for decoding:
+```
+
+### Expected Result
+
+You know how many alphabet positions to move each letter.
+
+---
+
+# Task 4 - Decode the Two Fields
+
+1. Find the encrypted message in the trustworthy row you selected.
+2. Notice that it contains **two labelled fields**, separated by a semicolon.
+3. Decode letters in each field using the same backward shift.
+4. Leave numbers, semicolons and other symbols unchanged.
+5. Write down the decoded **CASE** and **WORD** values separately.
+6. Check your work by moving one decoded word **forwards** again. Does it match the original coded text?
+
+### Expected Result
+
+You have a short case value and an English word. You can explain the shift you used.
+
+### Record in Your Evidence Notes
+
+```text
+Selected evidence row (channel and time):
+Decryption shift:
+Decoded CASE field:
+Decoded WORD field:
+Check performed:
+```
+
+---
+
+# Task 5 - Construct and Submit the Flag
+
+The required format is:
+
+### Student Input - Copy or Type (format only; NOT a solution)
+
+```text
+NYSF{CASE_WORD}
+```
+
+1. Replace `CASE` and `WORD` with the two values you decoded.
+2. Use uppercase letters and the underscore `_` between the values.
+3. Do not add spaces or extra punctuation.
+4. Submit your team's answer in CTFd.
+5. Read the result. If it is incorrect, re-check the source row, the shift and the spelling.
+
+> [!alert]
+> The words `CASE` and `WORD` above are placeholders. Do not submit the template itself.
+
+---
+
+## Validation Checklist
+
+- [ ] We downloaded all four files.
+- [ ] We checked both channel and time.
+- [ ] We checked the channel's independent review status.
+- [ ] We found the shift from the provided learning sheet.
+- [ ] We decoded **both** fields.
+- [ ] We checked our flag's exact format.
+- [ ] We can explain why the other transmissions were decoys.
+
+## Troubleshooting
+
+**The CSV looks confusing.** Open it in a spreadsheet or text editor. Read the top line first: those are the column names.
+
+**The decoded word looks strange.** Check whether you moved **backwards**, counted letters correctly and wrapped from A to Z.
+
+**Several messages decode successfully.** That is possible. The correct one must also match the independent channel register and time.
+
+**CTFd says incorrect.** Check uppercase letters, digits, underscores and the curly braces `{}`.
+
+---
+
+## Knowledge Check
+
+1. What is a Caesar cipher?
+2. What direction do you move letters when decrypting a message that was shifted forwards?
+3. Why can a message be successfully decrypted but still be the wrong evidence?
+4. What information in `channel_register.csv` helps you decide which message to trust?
+5. Why is a Caesar cipher unsuitable for protecting real secrets?
+
+## Summary
+
+You used two different skills: **decoding** the content and **checking the source**. In real investigations, both matter. Reading a message does not prove that it is genuine.
+
+## Deliverables
+
+Your team should have one accepted CTFd submission (if solved), an evidence note showing the selected channel and shift, and one sentence explaining why the message was trustworthy.
