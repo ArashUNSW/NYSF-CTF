@@ -1,0 +1,201 @@
+# Challenge 07 - Web Security: Who Should Be Allowed to See a Report?
+
+## Estimated Time
+
+13–16 minutes
+
+---
+
+## Lab Purpose
+
+Learn the difference between knowing **who** someone is and knowing **what** they are allowed to do. You will compare simulated webpage results with a written access policy and find one missing authorisation check.
+
+## Learning Objectives
+
+- Explain **authentication** and **authorisation**.
+- Understand **roles** such as visitor, staff and auditor.
+- Explain why a report number does not grant permission.
+- Compare an observed `ALLOW` or `DENY` result with an independent access policy.
+- Recognise one incorrect access decision in a training simulator.
+
+---
+
+## Learn - A familiar school example
+
+Imagine a school has three groups:
+
+- **Visitor** — can see public notices.
+- **Staff** — can see public notices and ordinary internal records.
+- **Auditor** — may be allowed to review specially restricted records.
+
+**Authentication** means checking *who you are*, like showing a school ID or signing into an account.
+
+**Authorisation** means checking *what you are allowed to access*. Knowing the number of a locked classroom does not give you the key. Similarly, knowing a report ID does not mean you can read that report.
+
+**Role-based access control (RBAC)** uses a person's role to determine what is permitted.
+
+### Practice policy example (not challenge evidence)
+
+| Role | Document type | Expected action |
+|---|---|---|
+| visitor | PUBLIC | ALLOW |
+| visitor | RESTRICTED | DENY |
+
+If a simulator says `ALLOW` for a visitor reading a restricted file, you should compare that with the independent policy and report the mismatch.
+
+---
+
+## Scenario
+
+A fictional case-review webpage lets students inspect reports by entering numbers. One simulated request is incorrectly allowed. Find that request and decide which type of control is missing.
+
+## Where to Work
+
+Browser, CTFd, offline `case_browser_offline.html`, CSV viewer and notes. **Do not test any live website or other student's account.**
+
+## Required Evidence
+
+| File | Purpose |
+|---|---|
+| `case_browser_offline.html` | Harmless offline viewer showing recorded decisions |
+| `request_trace.csv` | Requests, roles, reports and observed results |
+| `access_policy.csv` | Independent rules saying what each role should access |
+| `access_control_guide.txt` | Explains how to compare results and names control types |
+
+---
+
+# Task 1 - Understand the Policy
+
+1. Open **Challenges → 07 — Web Security: Missing Access Check**.
+2. Download all four files.
+3. Read `access_control_guide.txt`.
+4. Open `access_policy.csv` and read the role, classification and expected decision columns.
+5. Explain to a teammate what a visitor, staff member and auditor should be allowed to see.
+
+### Expected Result
+
+You can use the policy to predict an **ALLOW** or **DENY** outcome for a given role and classification.
+
+---
+
+# Task 2 - Open the Offline Training Viewer
+
+1. Double-click `case_browser_offline.html`.
+2. Read the warning at the top: this is a simulation, **not a real secure server**.
+3. Find the **Report ID** box and **Inspect record** button.
+4. Open `request_trace.csv` in another window.
+5. For each report ID in the trace, enter the number into the viewer and select **Inspect record**.
+6. Observe the displayed classification and result.
+
+> [!note]
+> A viewer may display the outcome of a past request. The **policy CSV**, not the displayed result, tells you what the system *should* have done.
+
+---
+
+# Task 3 - Compare Actual and Expected Decisions
+
+1. Read the first row of `request_trace.csv`.
+2. Record its `role`, `report_id`, `classification` and `actual_result`.
+3. In `access_policy.csv`, find the row with the **same role and classification**.
+4. Compare the policy's `expected_decision` with the trace's `actual_result`.
+5. Repeat this process for every request in the trace.
+6. Mark `MATCH` or `MISMATCH` for each one.
+
+### Comparison table
+
+| Request ID | Role | Classification | Actual result | Expected result | Match? |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+
+### Expected Result
+
+You find **one** mismatch between a simulated access result and the independent policy.
+
+> [!hint]
+> Look for a user role getting more access than the policy allows, especially for information described as restricted.
+
+---
+
+# Task 4 - Identify the Missing Security Control
+
+1. Return to the request you marked `MISMATCH`.
+2. Write down its **report ID**, user **role**, classification and actual result.
+3. Open the control glossary in `access_control_guide.txt`.
+4. Compare the definitions of `RBAC`, `RATE`, `INPUT` and `LOG`.
+5. Choose the one that would make the system check whether that role is allowed to access that classification.
+6. Explain why the other control types do **not** directly fix this mismatch.
+
+### Notes template
+
+```text
+Request ID with mismatch:
+Role:
+Report ID:
+Classification:
+Observed result:
+Policy requires:
+Security control needed:
+Why this control is the right type:
+```
+
+---
+
+# Task 5 - Build and Submit the Flag
+
+The letter `R` is placed before the **report number** in this flag format.
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{RREPORTID_CONTROL}
+```
+
+1. Replace `REPORTID` with the **numeric report ID** from the violating request.
+2. Keep the leading `R` shown in the required format.
+3. Append the control code from the glossary after an underscore.
+4. Submit the flag in CTFd.
+
+> [!alert]
+> Do not confuse the **request ID** (such as a row label) with the **report ID** (the numbered report being accessed).
+
+---
+
+## Validation Checklist
+
+- [ ] I understand authentication versus authorisation.
+- [ ] I opened the offline viewer only.
+- [ ] I compared **every** request with the policy.
+- [ ] I found exactly one mismatch.
+- [ ] I recorded the **report ID**, not merely the request ID.
+- [ ] I selected a control based on its meaning.
+- [ ] I can explain why the simulator's `ALLOW` was wrong under the policy.
+
+## Troubleshooting
+
+**The viewer does not respond.** Make sure you opened the `.html` file in a browser and pressed **Inspect record** after changing the report number.
+
+**All rows appear normal.** Compare `actual_result` with the independent `expected_decision` for the same **role and classification**.
+
+**I picked a request ID for the flag.** Read the challenge format again: it uses the **report number** with a leading R.
+
+**I am not sure which control code fits.** Read each definition in the glossary and ask which one checks **permission** rather than speed, input cleaning or logging.
+
+---
+
+## Knowledge Check
+
+1. What is authentication?
+2. What is authorisation?
+3. Why does knowing a report ID not give someone permission to read it?
+4. What is a role in a school or organisation?
+5. Why is an independent policy needed when reviewing a system's actual decisions?
+
+## Summary
+
+You learned that **signing in is not the same as having permission**. Systems must check both identity and access rights before revealing restricted data.
+
+## Deliverables
+
+A completed comparison table, identification of the mismatched access request, a short explanation of the missing control and the CTFd result.
