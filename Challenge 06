@@ -1,0 +1,226 @@
+# Challenge 06 - Network Detective: Find a Security Alert in Network Traffic
+
+## Estimated Time
+
+14–18 minutes
+
+---
+
+## Lab Purpose
+
+Learn how digital information travels as small pieces called **packets**. You will inspect a fictional network recording, identify important security alerts and decide which open case requires attention.
+
+## Learning Objectives
+
+- Explain a network **packet** in simple language.
+- Recognise a **PCAP** file as a recording of network traffic.
+- Find alert messages inside captured packets.
+- Distinguish **priority** from **case status**.
+- Link an event type to a recommended control using a response table.
+
+---
+
+## Learn - What are network packets?
+
+When a computer sends information, the network often carries it in small parts called **packets**. Think of sending a long letter in several envelopes. Each packet carries some data and information about where it belongs.
+
+A **packet capture**, often saved as `.pcap`, stores a record of observed packets. An analyst may inspect a capture to understand what happened on a network.
+
+In this exercise, the file contains **fictional UDP traffic**. UDP is one way for computers to send small messages across a network. The capture includes ordinary traffic and alert messages.
+
+### Why an alert is not always an emergency
+
+| Alert | Priority | Status | What might it mean? |
+|---|---|---|---|
+| Practice Case A | HIGH | CLOSED | Important problem, but marked resolved |
+| Practice Case B | MEDIUM | OPEN | Still active, but lower priority |
+| Practice Case C | HIGH | OPEN | Still needs review |
+
+This practice table is **not** the real answer. You must also check the **event type**, not just the priority and status.
+
+---
+
+## Scenario
+
+A fictional campus team captured 36 network packets, including several `SECURITY_ALERT` messages. One open, high-priority policy-bypass case needs a response. You must use a case register and response matrix to decide which one.
+
+## Where to Work
+
+Use CTFd plus **Wireshark**, if your Skillable environment already provides it, **or** the supplied `pcap_reader.py` helper with Python 3. No network scanning, external website access or packet capture of real devices is required.
+
+## Required Evidence
+
+| File | Purpose |
+|---|---|
+| `incident_capture.pcap` | Synthetic packet recording |
+| `pcap_reader.py` | A small offline tool for reading the practice PCAP |
+| `network_investigation_brief.txt` | Conditions for selecting the correct alert |
+| `case_register.csv` | Status and priority of each case |
+| `response_matrix.csv` | Maps event types to response/control codes |
+
+---
+
+# Task 1 - Read the Investigation Brief
+
+1. Open **Challenges → 06 — Network Detective**.
+2. Download all five evidence files.
+3. Read `network_investigation_brief.txt` first.
+4. Write down the event type, priority and status required by the mission.
+5. Check that you have both CSV files: you will need them **after** inspecting the capture.
+
+### Notes template
+
+```text
+Required event type:
+Required priority:
+Required case status:
+```
+
+---
+
+# Task 2 - Open the Packet Capture
+
+### Option A - Wireshark (if installed)
+
+1. Open **Wireshark**.
+2. Choose **File → Open**, then select `incident_capture.pcap` from Downloads.
+3. Click individual packets and look at their details and payloads.
+4. Use the search/find feature to locate text containing `SECURITY_ALERT`.
+5. Record the alert's case ID, priority and event type.
+
+### Option B - Python helper (no Wireshark required)
+
+1. Locate the folder containing `pcap_reader.py` and `incident_capture.pcap`.
+2. Open a Terminal **in that same folder**. Your instructor can show you how if needed.
+3. Run the supplied helper:
+
+### Student Input - Copy or Type
+
+```bash
+python3 pcap_reader.py incident_capture.pcap
+```
+
+4. Read the printed packet lines and find the messages containing the following text:
+
+### Student Input - Copy or Type
+
+```text
+SECURITY_ALERT
+```
+
+5. If the helper is unavailable, ask the instructor for the supported Skillable method; do not download extra tools without permission.
+
+### Expected Result
+
+You can identify **three security-alert messages** within the supplied 36-packet recording.
+
+---
+
+# Task 3 - Make an Alert Comparison Table
+
+1. For each alert, record its **case ID**, **event type** and reported **severity**.
+2. Do not assume the first alert is the answer.
+3. Compare the event types with the one requested in the case brief.
+
+| Alert | Case ID | Event type | Severity / priority |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+### Expected Result
+
+You have a list of alert candidates and understand that some may be decoys or resolved cases.
+
+---
+
+# Task 4 - Check the Independent Case Register
+
+1. Open `case_register.csv`.
+2. Find the matching row for each alert's case ID.
+3. Read its `status` and `priority` fields.
+4. Apply **all** conditions from the investigation brief: event type, status and priority.
+5. Note why each rejected alert did not qualify.
+
+### Notes template
+
+```text
+Candidate 1 - why accepted or rejected:
+Candidate 2 - why accepted or rejected:
+Candidate 3 - why accepted or rejected:
+Selected case ID:
+```
+
+> [!hint]
+> **HIGH** does not always mean **OPEN**. A high-priority case may already have been closed.
+
+---
+
+# Task 5 - Find the Recommended Control
+
+1. Open `response_matrix.csv`.
+2. Read the column names.
+3. Find the **event type** of the case that passed the checks.
+4. Record the corresponding `control_code` and read the explanation beside it.
+5. Explain to your team how that control relates to the event type.
+
+### Expected Result
+
+You can connect one alert to a response category using **a separate table**, not a guess.
+
+---
+
+# Task 6 - Submit the Flag
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{CASEID_CONTROL}
+```
+
+1. Remove the dash from the selected case ID.
+2. Append the uppercase control code after an underscore.
+3. Submit the flag in CTFd.
+4. Keep your reasoning table for the team debrief.
+
+---
+
+## Validation Checklist
+
+- [ ] I opened the capture with an approved offline tool.
+- [ ] I found the three alert messages.
+- [ ] I copied each case ID and event type.
+- [ ] I compared all three IDs with `case_register.csv`.
+- [ ] I checked both priority **and** status.
+- [ ] I used the response matrix for the control code.
+- [ ] I can explain why the other alerts did not meet the requirements.
+
+## Troubleshooting
+
+**Wireshark is not installed.** Use the supplied Python helper if Python 3 is available, or ask the instructor for the supported Skillable viewer.
+
+**`python3` is not recognised.** Do not install software yourself. Ask your instructor to help use the provided environment.
+
+**File not found.** The helper and PCAP must be in the same folder, and the terminal must be opened in that folder.
+
+**I see ordinary packets but not alerts.** Search for `SECURITY_ALERT` in the helper output or in packet text.
+
+**Several cases are OPEN.** Check **priority and event type as well**.
+
+---
+
+## Knowledge Check
+
+1. What is a network packet?
+2. What is stored in a `.pcap` file?
+3. Why should you not choose an alert based only on its severity?
+4. What does `CLOSED` mean in the case register?
+5. Why is the response matrix important?
+
+## Summary
+
+You used a network recording to find alerts, then checked an independent case register and control table. Good investigation depends on **context**, not only an alarming message.
+
+## Deliverables
+
+An alert comparison table, the reason for the chosen case, the matched control-code explanation and the CTFd submission result.
