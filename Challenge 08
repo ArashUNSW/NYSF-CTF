@@ -1,0 +1,241 @@
+# Challenge 08 - Final Cyber Mystery: Put the Clues Together
+
+## Estimated Time
+
+18–22 minutes
+
+---
+
+## Lab Purpose
+
+Complete a final fictional cyber investigation by connecting evidence from several different documents. This lab uses the skills you have practised: checking sources, matching IDs, reading logs, assessing incident status and decoding a short response.
+
+## Learning Objectives
+
+- Explain what **evidence correlation** means.
+- Recognise a **DNS lookup** as a request to find the network address for a hostname.
+- Distinguish an observed lookup from a **blocked** lookup.
+- Match the same case ID across several records.
+- Explain why an open, high-priority case deserves investigation.
+- Decode a Base64-encoded response action.
+
+---
+
+## Learn - Investigators connect several clues
+
+A real cyber investigator rarely relies on a single message. Different systems record different parts of a situation. **Correlation** means putting those records together using details they share, such as time, case ID or hostname.
+
+**DNS (Domain Name System)** is like a phonebook for the internet. A computer may use DNS to find the network address connected to a hostname.
+
+A **DNS lookup** being recorded does not automatically prove that the computer was attacked. Also, a **blocked lookup** is not the same as an observed lookup that was allowed to proceed.
+
+### Warm-up - A fictional example (not the case answer)
+
+| Case | Hostname matches? | Lookup | Priority | Status | Select? |
+|---|---|---|---|---|---|
+| A | Yes | Blocked | HIGH | OPEN | No: blocked |
+| B | Yes | Observed | HIGH | CLOSED | No: closed |
+| C | Yes | Observed | HIGH | OPEN | Investigate further |
+
+This example illustrates **the method**, not which case appears in the actual evidence.
+
+---
+
+## Scenario
+
+A fictional support team saw a suspicious update connection. Some recorded events were blocked, others were closed as resolved, and a few are unrelated. Your team must identify the case that meets **all** the requirements and explain why the alternatives are not the best choice.
+
+## Where to Work
+
+Use CTFd, the browser's Downloads folder, a ZIP extraction tool and a text or CSV viewer. A short Base64 decoder may be used at the end; the instructor can assist if needed.
+
+## Required Evidence
+
+Download `final_case_bundle.zip`. Extract it before starting. The bundle contains:
+
+| File | Purpose |
+|---|---|
+| `START_HERE.md` | Instructions and conditions |
+| `incident_notes.txt` | Describes the hostname under investigation |
+| `dns_traffic.csv` | Shows which cases queried which hostnames and whether they were blocked |
+| `evidence_index.csv` | Contains case priority and status |
+| `encoded_responses.txt` | Contains encoded response actions for the cases |
+
+---
+
+# Task 1 - Extract and Explore the Evidence Bundle
+
+1. Open **Challenges → 08 — Final Cyber Mystery**.
+2. Download `final_case_bundle.zip`.
+3. Find it in your Downloads folder.
+4. Right-click and choose **Extract All**, **Extract Here** or your operating system's equivalent.
+5. Open `START_HERE.md` in a text editor.
+6. Confirm you can see all **five** files listed in the table above.
+
+### Expected Result
+
+You have extracted the files and read the mission conditions.
+
+> [!note]
+> A `.zip` file is a container holding other files. You usually need to **extract** it before opening and comparing the documents inside.
+
+---
+
+# Task 2 - Identify the Hostname
+
+1. Open `incident_notes.txt`.
+2. Find the **hostname** the support team wants you to investigate.
+3. Record the exact hostname, including punctuation and dots.
+4. Open `dns_traffic.csv`.
+5. Find every row containing that same hostname.
+
+### Notes template
+
+```text
+Hostname from incident notes:
+How many rows in DNS traffic match this hostname?
+Matching case IDs:
+```
+
+### Expected Result
+
+You find several candidate records. Do **not** choose the first one.
+
+---
+
+# Task 3 - Check Whether the Lookup Was Observed or Blocked
+
+1. In `dns_traffic.csv`, read the `action` column for each matching hostname.
+2. Compare `dns_lookup` with `blocked_lookup`.
+3. Keep only cases with the **observed** lookup required by the task.
+4. Cross out blocked candidates in your notes.
+5. Record the case IDs that remain.
+
+### Notes template
+
+| Case ID | Hostname matches? | DNS action | Keep or reject? |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+
+### Expected Result
+
+You understand which matching hostname events actually meet the lookup-action condition.
+
+---
+
+# Task 4 - Check Priority and Case Status
+
+1. Open `evidence_index.csv`.
+2. Find the remaining case IDs from Task 3.
+3. Read each case's **priority** and **status**.
+4. Follow the mission requirement to select an **OPEN / HIGH** case.
+5. Record why any other candidate was rejected.
+
+### Evidence comparison table
+
+| Case ID | Hostname | Lookup type | Priority | Status | Meets ALL rules? |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+
+### Expected Result
+
+You can defend one case choice using **the notes, DNS table and case index together**.
+
+> [!hint]
+> A `HIGH` case that has already been `CLOSED` does not meet the required `OPEN` condition.
+
+---
+
+# Task 5 - Decode the Response for Only the Selected Case
+
+1. Open `encoded_responses.txt`.
+2. Find the row containing **the same case ID** that passed all previous checks.
+3. Read the value after `action_b64=`.
+4. Decode that Base64 text into an English action word.
+5. Do not use another case's response, even if it looks interesting.
+
+### Base64 practice example (not a solution)
+
+```text
+Q0FU  →  CAT
+```
+
+### Optional - Windows PowerShell practice
+
+```powershell
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("Q0FU"))
+```
+
+Replace `Q0FU` with the encoded text **from your selected case** if you use this method. Ask your instructor for help if you do not have a suitable decoder.
+
+### Notes template
+
+```text
+Selected case ID:
+Encoded action value:
+Decoded action word:
+Why the selected case meets the criteria:
+```
+
+---
+
+# Task 6 - Construct and Submit the Final Flag
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{CASEID_ACTION}
+```
+
+1. Remove the dash from your selected case ID.
+2. Add an underscore and the uppercase decoded action.
+3. Submit your flag in CTFd.
+4. Keep your table ready: your instructor may ask you **why** your team rejected at least two other cases.
+
+---
+
+## Validation Checklist
+
+- [ ] I extracted the ZIP and opened all five documents.
+- [ ] I found the hostname in the incident notes.
+- [ ] I checked every matching hostname in the DNS table.
+- [ ] I excluded **blocked** lookups.
+- [ ] I checked the remaining cases for **HIGH** priority and **OPEN** status.
+- [ ] I matched the **same case ID** to an encoded response.
+- [ ] I decoded only the selected action.
+- [ ] I can justify the final decision and two rejected alternatives.
+
+## Troubleshooting
+
+**I cannot open the ZIP.** Right-click and choose Extract All, or ask your instructor to show you how to extract files in Skillable.
+
+**I found several rows for the hostname.** Compare the lookup action, case status and priority; all conditions are required.
+
+**The case is high priority but already closed.** That case does not meet the mission's OPEN condition.
+
+**I decoded an action but the flag fails.** Check whether the encoded action belongs to the same case ID you selected from the earlier tables.
+
+**The flag format is confusing.** Keep `NYSF{...}`, remove the dash in the case ID, use one underscore, and use uppercase for the action.
+
+---
+
+## Knowledge Check
+
+1. What does DNS do?
+2. Does a recorded DNS lookup alone prove that a computer is infected?
+3. Why is a blocked lookup different from an observed lookup?
+4. Why must the same case ID appear in all linked evidence?
+5. Why should an investigator explain why other cases were rejected?
+6. Why is Base64 not a secure way to hide information?
+
+## Summary
+
+You finished a multi-file investigation. Your main skill was **connecting evidence carefully**, not treating one suspicious clue as proof. That is how responsible cybersecurity investigations begin.
+
+## Deliverables
+
+Your final evidence table, two rejected-case explanations, the decoded action, and the CTFd result. Share your method during the group debrief.
