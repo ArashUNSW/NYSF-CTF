@@ -1,0 +1,215 @@
+# Challenge 05 - Hidden Web Flag: Inspect a Webpage's Source Code
+
+## Estimated Time
+
+12–15 minutes
+
+---
+
+## Lab Purpose
+
+Learn that the webpage you **see** is not the same as all the information inside its HTML file. You will examine an offline webpage, decode a short note and match it to a software deployment record.
+
+## Learning Objectives
+
+- Explain what **HTML** is.
+- Open **View Page Source** in a browser.
+- Recognise a `<meta>` tag and an HTML comment.
+- Explain why **Base64 is encoding, not encryption**.
+- Compare a software build and channel with a separate audit register.
+
+---
+
+## Learn - What is behind a webpage?
+
+A webpage is made of instructions that tell the browser what to show. **HTML (HyperText Markup Language)** is one way to describe a webpage's structure. Some information in HTML is not visible on the normal page.
+
+For example:
+
+```html
+<h1>Welcome to class</h1>
+<meta name="lesson" content="practice">
+```
+
+The heading appears on the page, but the `meta` line is extra information about the page.
+
+**View Page Source** shows the HTML behind the page. Try the browser shortcut **Ctrl+U** if your browser supports it.
+
+**Base64** changes bytes into letters, numbers and symbols so they can travel as text. It does **not** make information secret. The practice Base64 string `Q0FU` means `CAT` when decoded.
+
+> [!alert]
+> Do not put real passwords in HTML comments or Base64 text. Anyone who can view the page source may be able to read them.
+
+---
+
+## Scenario
+
+A fictional campus webpage has a warning associated with its current software deployment. Your task is to identify which deployed build and channel it uses and find the matching **open, high-risk** audit issue.
+
+## Where to Work
+
+Use a browser for the **offline** HTML file and a text or spreadsheet viewer for the CSV. You do not need an internet connection or a real website.
+
+## Required Evidence
+
+| File | Purpose |
+|---|---|
+| `campus_portal.html` | Offline webpage containing build information |
+| `web_inspection_guide.txt` | Instructions for finding and reading the HTML metadata |
+| `deployment_audit.csv` | Independent list of builds, channels, issues and control codes |
+
+---
+
+# Task 1 - View the Offline Page
+
+1. Open **Challenges → 05 — Hidden Web Flag** in CTFd.
+2. Download the three files.
+3. Double-click `campus_portal.html` to open the **offline copy** in your browser.
+4. Read the short message on the page.
+5. Notice that you cannot see all the build information on the normal page.
+
+### Expected Result
+
+You can see the webpage, but you have not selected an audit record yet.
+
+---
+
+# Task 2 - Open the Page Source
+
+1. With `campus_portal.html` open, press **Ctrl+U**, or use the browser's **View Page Source** menu.
+2. Search for the following field names.
+
+### Student Input - Copy or Type
+
+```text
+build-snapshot-b64
+build-channel
+```
+
+3. Read the `content=` values beside these two **active meta tags**.
+4. Record the Base64 snapshot text and the channel name.
+5. Be careful: an HTML **comment** may mention a different, older build. The question asks about the **current active tags**.
+
+### Notes template
+
+```text
+Current build snapshot (Base64 text):
+Current build channel:
+Any unrelated older build mentioned in a comment:
+```
+
+### Expected Result
+
+You have two pieces of current build information from the HTML source.
+
+---
+
+# Task 3 - Decode the Snapshot
+
+1. Read `web_inspection_guide.txt`.
+2. Remember the practice example `Q0FU` → `CAT`.
+3. Decode the Base64 value you recorded from the current page's meta tag.
+4. Write down the resulting deployment ID.
+5. **Do not use** the old ID written inside the page comment.
+
+### Optional - Windows PowerShell Base64 practice
+
+### Student Input - Copy or Type
+
+```powershell
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("Q0FU"))
+```
+
+This practice command prints `CAT`. To decode your **actual** challenge text, replace only the four letters inside the quotation marks with the Base64 text you found.
+
+### Optional - Ubuntu Terminal Base64 practice
+
+### Student Input - Copy or Type
+
+```bash
+python3 -c "import base64; print(base64.b64decode('Q0FU').decode('utf-8'))"
+```
+
+> [!note]
+> If you are not comfortable with a terminal, ask your instructor for help decoding the string. You should still explain **which HTML field it came from**.
+
+---
+
+# Task 4 - Match the Deployment Audit
+
+1. Open `deployment_audit.csv`.
+2. Read the column headings: audit ID, deployment ID, channel, status, risk and control code.
+3. Find rows matching your **decoded deployment ID**.
+4. Among those rows, keep only the rows with your **current build channel**.
+5. Check the remaining rows for `status=OPEN` and `risk=HIGH`.
+6. Record the audit ID and the control code from the **one** matching row.
+
+### Notes template
+
+```text
+Decoded current deployment ID:
+Current channel:
+Matching audit ID:
+Status and risk:
+Control code:
+Rows rejected, and why:
+```
+
+### Expected Result
+
+You have matched the webpage to a relevant audit issue using **two independent fields**, then checked severity and status.
+
+---
+
+# Task 5 - Construct and Submit the Flag
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{AUDITID_CONTROL}
+```
+
+1. Replace `AUDITID` with the ID from the matching audit row.
+2. Remove its dash as instructed by the challenge.
+3. Replace `CONTROL` with the uppercase code from that row.
+4. Submit the result in CTFd.
+
+---
+
+## Validation Checklist
+
+- [ ] I opened the offline HTML page.
+- [ ] I used View Page Source.
+- [ ] I found the active build snapshot and build channel.
+- [ ] I decoded Base64 without treating it as secret encryption.
+- [ ] I matched **both** deployment ID and channel in the CSV.
+- [ ] I checked for an **OPEN / HIGH** issue.
+- [ ] I used the audit row's control code rather than guessing one.
+
+## Troubleshooting
+
+**Ctrl+U does not work.** Open the HTML file in a text editor and look near the top for its `<head>` and `<meta>` tags.
+
+**I see more than one deployment ID.** Comments can describe older information. Use the current **meta** fields specified in the guide.
+
+**The CSV has several similar rows.** Filter by deployment ID **and channel**, then status/risk.
+
+**The flag was rejected.** Check the dash removal, correct control code and exact case of the text.
+
+---
+
+## Knowledge Check
+
+1. What is HTML used for?
+2. What does View Page Source show that may not appear on the page?
+3. Is Base64 encryption? Why or why not?
+4. Why should you compare both the deployment ID and the channel?
+5. Why might an `OPEN / HIGH` issue matter more than a closed or low-risk issue?
+
+## Summary
+
+You learned that hidden-looking text in a webpage is often **still visible to visitors**. You also practised checking a software build against an independent record before deciding what the issue means.
+
+## Deliverables
+
+A note containing the active metadata fields, decoded deployment ID, matching audit conditions, one rejected decoy reason and the CTFd submission result.
