@@ -1,0 +1,221 @@
+# Challenge 02 - Suspicious Login: Follow the Evidence in Computer Logs
+
+## Estimated Time
+
+12–15 minutes
+
+---
+
+## Lab Purpose
+
+Learn how computers record sign-ins and file downloads. You will act as a junior cyber investigator and use a series of log entries to decide which activity needs closer attention.
+
+## Learning Objectives
+
+- Explain what an **authentication log** is.
+- Tell the difference between a **failed** and a **successful** sign-in.
+- Understand that an **IP address** identifies a network endpoint, not a named person.
+- Follow events using a **session ID**.
+- Link an export event to an independent information-classification table.
+
+---
+
+## Learn - How do security logs help investigators?
+
+A **log** is a diary kept by a computer. A log can record when someone tried to sign in, which account they used and what happened next.
+
+| Log word | Meaning |
+|---|---|
+| `LOGIN_FAILED` | The sign-in did not succeed |
+| `LOGIN_SUCCESS` | The sign-in succeeded |
+| `REPORT_EXPORT` | A report was exported or downloaded |
+| `user=` | The account name being used |
+| `ip=` | A network address recorded with the event |
+| `session=` | An ID linking events during one signed-in session |
+| `resource=` | The file or item involved |
+
+### Simple example (not from the challenge)
+
+```text
+09:01 event=LOGIN_FAILED user=alex ip=192.0.2.10 session=-
+09:02 event=LOGIN_SUCCESS user=alex ip=192.0.2.10 session=S-100
+09:03 event=REPORT_EXPORT user=alex session=S-100 resource=example.csv
+```
+
+All three records could form a **sequence**. If the export had `session=S-200` instead, the records would not prove that it happened in the same session.
+
+> [!note]
+> A log can show an event without proving **who** was at the keyboard. Cybersecurity investigators avoid claiming more than their evidence supports.
+
+---
+
+## Scenario
+
+A fictional administrator account experienced several sign-in attempts. One of the sessions might have exported a report. Find the sequence that meets the investigation rules and check the type of information exported.
+
+## Where to Work
+
+Use the Skillable browser, CTFd, and a text editor with **Ctrl+F** (Find). A spreadsheet application can help with the CSV file. You do not need to run software or use terminal commands.
+
+## Required Evidence
+
+| File | Purpose |
+|---|---|
+| `investigation_brief.txt` | Lists the conditions the suspicious sequence must satisfy |
+| `authentication.log` | Records sign-ins, sessions and exports |
+| `export_catalog.csv` | Describes the exported documents |
+
+---
+
+# Task 1 - Read the Investigation Rules
+
+1. Open **Challenges → 02 — Suspicious Login** in CTFd.
+2. Download all three files.
+3. Read `investigation_brief.txt` **before** reading the long log.
+4. Write down each rule needed to select a suspicious sequence. Do not leave any out.
+
+### Expected Result
+
+You have a short checklist of conditions to test against the evidence.
+
+---
+
+# Task 2 - Find Administrator Events
+
+1. Open `authentication.log` in a text editor.
+2. Press **Ctrl+F** (or Find in the application's menu).
+3. Search for the administrator account's name.
+
+### Student Input - Copy or Type
+
+```text
+user=admin
+```
+
+4. Look at the event types next to this account.
+5. Notice that some events happen close together, while others are unrelated.
+6. Make a short table with the IP address, number of failures and any later successful session.
+
+### Notes template
+
+| Candidate IP address | Failed attempts | Success seen? | Session ID |
+|---|---|---|---|
+| | | | |
+| | | | |
+
+### Expected Result
+
+You have more than one candidate and have **not** chosen solely by the first failure.
+
+---
+
+# Task 3 - Follow the Same Session
+
+1. Use the rules in `investigation_brief.txt` to narrow your candidates.
+2. Find a successful administrator login after the required number of failed attempts.
+3. Record the session ID in that successful login.
+4. Search the log for the **same session ID**.
+5. Decide whether a `REPORT_EXPORT` occurred in that exact session.
+6. If a report export has a **different session ID**, do not treat it as part of your selected chain.
+
+### Notes template
+
+```text
+Candidate IP:
+Number of failed logins:
+Successful login time:
+Session ID:
+Report export in SAME session: Yes / No
+Exported filename:
+```
+
+> [!hint]
+> Imagine the session ID as a ticket number. Events with different ticket numbers should not be joined just because they involve the same account.
+
+### Expected Result
+
+You can explain which login and export belong to the same sequence.
+
+---
+
+# Task 4 - Find Out What Was Exported
+
+1. Open `export_catalog.csv`.
+2. Read the column names carefully.
+3. Locate the filename from the selected `REPORT_EXPORT` entry.
+4. Copy its **incident ID** and **information classification** into your notes.
+5. Check that you selected the same file shown in the log.
+
+### Notes template
+
+```text
+Filename matched:
+Incident ID from catalog:
+Classification from catalog:
+Why this catalog row matches:
+```
+
+### Expected Result
+
+You know what type of information was exported, based on a separate record.
+
+---
+
+# Task 5 - Build and Submit the Answer
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{INCIDENTID_CLASS}
+```
+
+1. Replace the placeholders with the incident ID and classification from the CSV.
+2. **Remove the dash** from the incident ID as instructed by CTFd.
+3. Use uppercase for the classification and no spaces.
+4. Submit your flag in CTFd.
+5. Record whether the submission was accepted.
+
+---
+
+## Expected Result
+
+You have used **three pieces of evidence**—the brief, the events and the export catalog—to justify one answer.
+
+## Validation Checklist
+
+- [ ] I read the brief's rules.
+- [ ] I found the administrator events.
+- [ ] I counted failures rather than guessing.
+- [ ] I identified the successful login.
+- [ ] I matched the **same session ID** to an export.
+- [ ] I used the correct exported filename in the catalog.
+- [ ] I removed the dash from the incident ID.
+- [ ] I can explain why other candidates were rejected.
+
+## Troubleshooting
+
+**The log has too many lines.** Use Find (`Ctrl+F`), not scrolling alone. Search for the account, then for the successful session ID.
+
+**One IP shows several failures but no matching export.** A failed login pattern by itself does not meet all the rules.
+
+**Two exports use the same account.** Compare their **session IDs**. Account names alone are not enough.
+
+**The catalog has several rows.** Look up the precise filename from your chosen session.
+
+---
+
+## Knowledge Check
+
+1. Why can three failed login attempts be suspicious without proving an attack?
+2. What does a session ID help us do?
+3. What could go wrong if we matched an export from another session?
+4. Why do we need the export catalog as well as the log?
+5. Does an IP address alone prove the identity of a person? Explain.
+
+## Summary
+
+Security investigations use **linked events** rather than isolated clues. You practised finding related activity, checking a session and consulting another record before drawing a conclusion.
+
+## Deliverables
+
+An accepted flag if solved, a short timeline of the relevant login/export events, and a sentence explaining why the session ID matters.
