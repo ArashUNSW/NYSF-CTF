@@ -1,0 +1,257 @@
+
+
+
+
+
+
+# !INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/header)
+
+
+# Access and Credentials
+
+| Item | Detail |
+| :--- | :----- |
+| User | @lab.VirtualMachine(Windows_NYSF_Client).Username |
+| Password | @lab.VirtualMachine(Windows_NYSF_Client).Password |
+
+
+> [+alert] Go To Next Page
+## > *****
+
+
+
+
+
+:::module(module=Lab01)
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/skillable-lab-content/refs/heads/main/All_Labs/lab1.md)
+
+
+
+:::
+ 
+===
+
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/README.md)
+
+
+=== 
+
+
+> [!help]  
+ > # Are You Ready? 🚀
+
+>> # Make sure you read all the instructions carefully before moving on to the next page.
+
+>> # ⏱️ Time Limit: You will have 10 minutes to complete the challenge.
+
+>> # Good luck!
+
+
+===
+
+
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2001)
+
+
+===
+
+> [!help]  
+> #🎉 Well Done!
+> # 🔐 Next Challenge: Suspicious Login
+> Congratulations on completing the previous challenge!
+
+> [!note] #📖 Instructions: Make sure you read all the instructions carefully before moving on to the next page.
+> #⏱️ Time Limit: You will have 10 minutes to complete this challenge.
+> # 🚀 When you're ready, proceed to the next page Challenge 2.
+
+> [!help] #Good luck!
+
+
+
+===
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2002)
+
+===
+
+
+> [!note] #🎉 Excellent Work, Cyber Defender!
+
+> [!note] #🕵️ Challenge 03: The Hidden Image Mystery
+> [!note] # 🔐 Metadata, File Fingerprints, and Hidden Messages
+>>Think an image only contains what you can see? Think again!
+
+> [!note] # 🖼️ Your Mission: Investigate three PNG images, examine their metadata, identify the file that matches a trusted fingerprint, and decode a hidden text note.
+
+> [!note] # 📖 Before You Begin: Carefully read all instructions before moving on to the next page.
+
+> [!note] # ⏱️ Time Limit: You have 15-20 minutes to complete the challenge.
+
+> [!note] #🚀 Ready to uncover the mystery? Head to the next page. Good luck!
+
+
+===
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2003)
+
+===
+
+
+> [!help] #🎉 Well Done!
+
+> [!note] #📧 Next Challenge: Phishing Email Investigation
+
+> [!note] #🔍 Can You Spot a Suspicious Email?
+
+>[!note] #Congratulations on completing the previous challenge!
+
+
+>[!note] #🕵️ **Your Next Mission:** Become a cyber investigator! Examine three fictional emails, identify suspicious messages, and determine which email meets the investigation rules.
+
+
+> [!hint] #🛡️ **What You'll Investigate:**
+> ###- Suspicious requests for passwords and sensitive information.
+> ###- Differences between sender display names and actual email addresses.
+> ###- Email authentication results, including `DMARC=pass`.
+> ###- Verification using an independent list of approved services.
+
+> [!knowledge] #📖 **Instructions:** Read all the instructions carefully before proceeding to the next page. **Do not click any suspicious links!**
+> ##⏱️ **Estimated Time:** 12-15 minutes.
+
+> [!knowledge]🚀 **Are you ready? Proceed to the next page and good luck!**
+
+
+===
+
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2004)
+
+===
+
+> [!help]#🏆 Excellent Work, Cyber Investigator!
+>
+> ## 🕵️ Challenge 05: The Hidden Web Flag
+
+> [!knowledge] #🌐 **What you see on a webpage isn't always the whole story!**
+> Somewhere inside an offline webpage, a hidden clue is waiting to be discovered.
+
+> [!help] #🔐 **Your Mission:**
+> ###- Inspect the webpage's HTML source code.
+> ###- Search for hidden clues in `<meta>` tags and HTML comments.
+> ###- Decode a secret message using Base64.
+> ###- Match the software build and release channel to the correct deployment record.
+
+> [!note]#💡 **Remember:** Base64 is encoding, not encryption. A hidden message isn't necessarily a secure message!
+> ### 📖 **Before You Begin:** Carefully read all instructions before moving on to the next page.
+> ###⏱️ **Time Limit:** 12-15 minutes.
+>
+>
+
+> [!alert] #🚀 **Ready to reveal what's hiding behind the webpage? Head to the next page and good luck!**
+
+
+
+===
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2005)
+
+===
+
+
+> [!note] #🏆 Excellent Work, Cyber Investigator!
+
+> [!note] ##🕵️ Challenge 06: Network Detective
+>> ## 🚨A Security Alert Is Hidden in the Network!
+>> ### 🌐 Every packet tells a story. Can you uncover the suspicious activity?
+>>> ###A fictional network recording contains important security alerts. Your mission is to examine the evidence and determine which open security case needs attention.
+
+> [!knowledge] #🔐 Your Mission:
+>> - Investigate network packets inside a PCAP file.
+>> - Locate security alert messages within captured traffic.
+>> - Identify the relevant alert and its priority.
+>> - Check whether the associated case is still open.
+>> - Select the appropriate security control using the response table.
+
+> [!knowledge] #💡 Remember: A high-priority alert does not necessarily mean its case is still open. 
+>  Always check both the priority and case status!
+
+> [!hint] #📖 Before You Begin: Carefully read all instructions before moving on to the next page.
+
+⏱️ Time Limit: 14-18 minutes.
+🚀 Ready to follow the digital evidence? Head to the next page and good luck!
+
+
+
+===
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2006)
+
+===
+
+
+> [!knowledge] #🏆 Excellent Work, Cyber Investigator!
+> #🕵️ Challenge 07: Web Security
+
+
+> [!help] #🚨 Access Granted... But Should It Be?
+> #🔐 Just because someone can open a report doesn't mean they should be allowed to see it!
+>> ###A training simulator is making access decisions, but one of them is incorrect. Can you discover the missing security check?
+
+> [!help] #🔎 Your Mission:
+>> ###- Investigate how websites verify user identities and permissions.
+>> ### - Examine the access rights of visitors, staff and auditors.
+>> ### - Review simulated ALLOW and DENY decisions.
+>> ### - Compare the results against the official access policy.
+>> ### - Identify the incorrect decision and uncover the missing authorisation check.
+
+> [!knowledge] #💡 Remember: Authentication confirms who you are. Authorisation determines what you are allowed to access.
+>### 📖 Before You Begin: Carefully read all instructions before moving on to the next page.
+>### ⏱️ Time Limit: 13–16 minutes.
+
+> [!help] #🚀 Ready to uncover the access control mistake? Head to the next page and good luck!
+
+
+
+===
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2007)
+
+
+===
+
+> [!help] # 🏆 Congratulations, Cyber Investigator!
+>> ## 🚨 Challenge 08: The Final Cyber Mystery
+>>> ### 🕵️ One Final Case. Multiple Clues. Can You Solve It?
+
+> [!hint]#🔐 **Everything you've learned has prepared you for this moment!**
+>>## A fictional cybersecurity incident has left clues scattered across several documents and security records.
+>> Your mission is to bring the evidence together, identify the case requiring investigation, and uncover the correct response action.
+
+> [!knowledge] #🔎 **Your Final Mission:**
+>> - 🔗 **Connect the Evidence:** Correlate information from multiple sources.
+>> - 🌐 **Investigate DNS Activity:** Identify observed and blocked DNS lookups.
+>> - 🆔 **Follow the Case ID:** Match the same case across different records.
+>> - 🚨 **Assess the Threat:** Determine which open, high-priority case requires attention.
+>> - 🔓 **Decode the Response:** Reveal a Base64-encoded security action.
+
+> [!note]##💡 **Investigator's Tip:** Not every suspicious event is an active threat. Check the evidence, case status and priority before making your decision.
+> 📖 **Before You Begin:** Read all instructions carefully before moving on to the next page.
+> ⏱️ **Time Limit:** 18–22 minutes.
+
+
+> [!help] ##🚀 **This is your final mission. Are you ready to solve the mystery? Head to the next page and good luck!**
+
+
+===
+
+!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2008)
+
+===
+
+#End of the Game
+
+
+
