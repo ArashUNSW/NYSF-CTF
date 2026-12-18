@@ -1,0 +1,192 @@
+# Challenge 04 - Phishing Detective: Can You Trust This Email?
+
+## Estimated Time
+
+12–15 minutes
+
+---
+
+## Lab Purpose
+
+Learn to recognise suspicious email messages without clicking unsafe links. You will read three fictional emails, compare them to a list of approved services, and decide which message fits the investigation rules.
+
+## Learning Objectives
+
+- Explain what **phishing** is.
+- Recognise requests for passwords and other sensitive information.
+- Understand the difference between a display name and an email address.
+- Know that a `DMARC=pass` result does **not** prove an organisation approves a request.
+- Use an independent service register to check a message.
+
+---
+
+## Learn - How phishing works
+
+A **phishing email** tries to persuade someone to do something unsafe, such as giving away a password, paying money or opening a dangerous file. It may look like it came from a trusted school, bank or IT helpdesk.
+
+An email's visible **display name** can say almost anything. The real-looking name is not enough to prove trust.
+
+### Practice examples
+
+| Email text | What would you think? |
+|---|---|
+| "The library closes at 5 pm." | Usually a routine notice |
+| "Enter your password immediately or lose your account." | A strong warning sign |
+| "Optional training session next week." | May be harmless; still check the source |
+
+**SPF, DKIM and DMARC** are technologies that help an email system check whether a message is authorised to use its *sender domain*. Their results are useful clues, but **a suspicious organisation can authenticate email from its own domain**. That is not the same as being a university-approved service.
+
+> [!alert]
+> Never type your real password into a page mentioned in one of these messages. This lab uses fictional, defanged links. Do not try to visit them.
+
+---
+
+## Scenario
+
+Three emails arrived in a fictional campus mailbox. One message could be trying to collect students' credentials. You must follow the investigation rules rather than choosing an email simply because it looks strange.
+
+## Where to Work
+
+CTFd, Skillable browser, a **text editor** for `.eml` files and a spreadsheet or text editor for `.csv` files. No real email account is required.
+
+## Required Evidence
+
+| File | Purpose |
+|---|---|
+| `message_A.eml`, `message_B.eml`, `message_C.eml` | Three simulated emails |
+| `approved_services.csv` | Independent list of registered services and approval status |
+| `triage_rules.txt` | Conditions and answer codes for the investigation |
+
+---
+
+# Task 1 - Read the Safety Rules
+
+1. Open **Challenges → 04 — Phishing Detective**.
+2. Download all five files.
+3. Open `triage_rules.txt` first.
+4. Write down the **three conditions** a message must meet to qualify.
+5. Read the outcome-code glossary, but do not select a code yet.
+
+### Expected Result
+
+You understand how a message will be classified and what actions are off limits.
+
+---
+
+# Task 2 - Inspect the Three Emails Safely
+
+1. Open each `.eml` file using a **text editor** (for example, Notepad).
+2. Read the **From** line and distinguish the friendly name from the actual email address.
+3. Read **Reply-To**. It tells a mail application where a reply may go.
+4. Look at the **Authentication-Results** line.
+5. Read the **Subject** and the message body.
+6. Decide whether the message requests a password, payment details, a file download, or something routine.
+
+### Investigation table
+
+| Message | Sender domain | What action is requested? | DMARC result | Asking for a secret? |
+|---|---|---|---|---|
+| A | | | | |
+| B | | | | |
+| C | | | | |
+
+### Expected Result
+
+You can describe what each message is asking the student to do, without opening a link.
+
+---
+
+# Task 3 - Check the Independent Service Register
+
+1. Open `approved_services.csv`.
+2. Find each email's sender domain or matching request in the service list.
+3. Read its **approval** column carefully.
+4. Compare that approval result with the message's claimed identity and requested action.
+5. Return to the three rules in `triage_rules.txt`: which email, if any, meets **all three**?
+
+### Notes template
+
+```text
+Message that meets all three rules:
+Reason 1:
+Reason 2:
+Reason 3:
+Why a different email was not selected:
+```
+
+> [!hint]
+> A message might have `dmarc=fail` but make no dangerous request. Another might have `dmarc=pass` and still ask for an unapproved password collection. You must consider the **whole situation**.
+
+---
+
+# Task 4 - Find the Triage ID and Outcome Code
+
+1. Return to the email that meets all three rules.
+2. Locate its `X-Triage-ID` near the top of the message.
+3. Read the outcome-code definitions in `triage_rules.txt`.
+4. Choose the code that describes **what information or action the message attempts to obtain**.
+5. Record both parts in your evidence notes.
+
+### Notes template
+
+```text
+X-Triage-ID:
+Outcome code from the glossary:
+Why that outcome code fits:
+```
+
+---
+
+# Task 5 - Build and Submit the Flag
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{TRIAGEID_OUTCOMECODE}
+```
+
+1. Remove the hyphen from the triage ID.
+2. Use uppercase for the outcome code.
+3. Join the two parts with one underscore.
+4. Submit the result in CTFd.
+5. If it is not accepted, recheck the **approval status** and the chosen outcome code.
+
+---
+
+## Validation Checklist
+
+- [ ] I opened the three emails as **text**, not by clicking their links.
+- [ ] I distinguished display name from email address.
+- [ ] I read the requested action in each message.
+- [ ] I compared every message against the approved-service register.
+- [ ] I applied **all three** rules.
+- [ ] I found a matching triage ID and outcome code.
+- [ ] I can explain why DMARC alone did not decide the result.
+
+## Troubleshooting
+
+**The `.eml` file opens in an email application.** Use **Open With → Notepad** or another text editor instead; the files are simple training text.
+
+**I see a link in a suspicious email.** Do not open it. The evidence you need is already in the text.
+
+**I selected the message with the worst authentication result.** Re-read the investigation rules. Authentication and institutional approval are different checks.
+
+**I cannot find the triage ID.** Look near the message headers for a line beginning `X-Triage-ID:`.
+
+---
+
+## Knowledge Check
+
+1. What is phishing?
+2. Why should you not trust an email just because the display name says "IT Helpdesk"?
+3. Does a DMARC pass mean a university approved a password request?
+4. Why is checking a separate service register valuable?
+5. What is a safe next step if a real email unexpectedly asks for your password?
+
+## Summary
+
+You learned that **trust requires more than appearance and technical email checks**. A good investigator asks what the message wants, who claims to have sent it and whether the organisation really authorised the request.
+
+## Deliverables
+
+A completed comparison table, a short reason for the selected message, and your CTFd submission result. Never include real passwords in lab notes.
