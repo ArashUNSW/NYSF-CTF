@@ -1,257 +1,1127 @@
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🎮 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 01 / 19**  ·  **START HERE**
 
+---
 
+# 👋 Welcome, Cyber Investigator!
 
+**Your first mission: sign in to your Windows computer.**
 
+You are about to solve eight cybersecurity mysteries with your team. Think of it like a digital escape room—every challenge has clues, and every clue can teach you something new.
 
-# !INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/header)
+> [!Knowledge]
+> **New to computers or cybersecurity?** That's completely fine. You do not need to know programming or hacking. Follow the steps, ask questions and explore the training files safely.
 
+## 🖥️ Mission 1 — Open your Windows computer
 
-# Access and Credentials
+1. In Skillable, open the **Resources** area (or the computer panel).
+2. Choose the computer named **Windows_NYSF_Client**.
+3. Wait for the Windows sign-in screen.
+4. Click the **Username** field on the Windows screen.
+5. Select the username below to **type it into Windows automatically**.
+6. Click the **Password** field on the Windows screen.
+7. Select the password below to **type it into Windows automatically**.
+8. Press **Enter** or select **Sign in**.
 
-| Item | Detail |
-| :--- | :----- |
-| User | @lab.VirtualMachine(Windows_NYSF_Client).Username |
-| Password | @lab.VirtualMachine(Windows_NYSF_Client).Password |
+### 🔑 Your Windows sign-in details — Click to Type
 
+| 🔐 Detail | Click the value to type it into the Windows computer |
+| :--- | :--- |
+| 👤 **Username** | +++@lab.VirtualMachine(Windows_NYSF_Client).Username+++ |
+| 🔑 **Password** | +++@lab.VirtualMachine(Windows_NYSF_Client).Password+++ |
 
-> [+alert] Go To Next Page
-## > *****
+> [!Note]
+> **How it works:** First click inside the matching sign-in box on the **Windows computer**, then click the value in the table. Skillable's **Type Text** feature enters it at the cursor. You can also type the details yourself using your keyboard.
 
+> [!Help]
+> **If clicking does not type anything:** Open **Resources**, find the VM's credentials and use **Type Username / Type Password** if available. Otherwise carefully type or paste the displayed details. If you still cannot sign in, ask your teacher.
 
+> [!Alert]
+> These are your **Windows computer** details. They are **not** necessarily the same as your **CTF competition** login. Do not share your password with other teams.
 
+## 🌐 Mission 2 — Open the competition website
 
+1. When you see the Windows desktop, open **Microsoft Edge**.
+2. Your teacher will give you the NYSF Cyber Challenge website address.
+3. Open that address in your browser.
+4. Use the **separate CTFd student username and password** from your teacher when asked.
 
-:::module(module=Lab01)
+### ✅ Mission complete! Check your progress
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/skillable-lab-content/refs/heads/main/All_Labs/lab1.md)
+- [ ] I can see the Windows desktop.
+- [ ] I can open Microsoft Edge.
+- [ ] I know the Windows login and the competition login can be different.
+- [ ] I know I can ask for help if I get stuck.
 
-
-
-:::
- 
+> [!Help]
+> **Next up →** What is a CTF, what is a *flag*, and how do you earn points for your team? Select **Next** to find out. 🚀
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/README.md)
+🧭 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 02 / 19**  ·  **GETTING READY**
 
+---
 
-=== 
+# Page 2 — What is a CTF?
 
+## Welcome to Capture the Flag
 
-> [!help]  
- > # Are You Ready? 🚀
+**CTF** stands for **Capture the Flag**. Think of it like a digital escape room: each puzzle has clues you must investigate. When you find the correct answer, you submit a short piece of text called a **flag** to earn points for your team.
 
->> # Make sure you read all the instructions carefully before moving on to the next page.
+This is a learning activity. **No previous cybersecurity experience is required.** You will explore eight fictional investigations with your teammates.
 
->> # ⏱️ Time Limit: You will have 10 minutes to complete the challenge.
+### A practice example (not a real challenge answer)
 
->> # Good luck!
+If a practice question says, “The classroom animal is CAT and the number is 7,” its practice flag might be:
 
+```text
+NYSF{CAT_7}
+```
 
+The real answers are different. **Do not submit the practice flag.**
+
+| Word | Simple meaning |
+|---|---|
+| Challenge | One puzzle to solve |
+| Evidence | Information that helps you find an answer |
+| Flag | The answer you submit for points |
+| Hint | A helpful clue when you get stuck |
+| Log | A list of things a computer recorded |
+| Team | The group working together on the challenges |
+
+## How to play
+
+1. In the Windows browser, enter the **CTFd website address provided by your teacher**.
+2. Select **Login** and use your **CTFd student account**, not the Windows credentials from Page 1.
+3. Open **Challenges** and choose **Challenge 01**.
+4. Download its attached practice files and read the instructions.
+5. Work together, then enter the flag in the answer box and select **Submit**.
+6. If the flag is incorrect, check your evidence and spelling. Hints are available.
+
+> [!Alert]
+> Only investigate the training files and websites provided by your teacher. Do not try to access real accounts, unknown computers or suspicious links.
+
+## Working as a team
+
+You could take turns as **reader**, **file checker**, **note taker** and **answer checker**. It is okay to ask questions, use hints and try again.
+
+> [!Note]
+> The time shown for each challenge is a **guide**. If Skillable displays an official countdown, follow your teacher's instructions about the end time.
+
+## Ready to begin?
+
+- [ ] I can explain what CTF means.
+- [ ] I can find the **Challenges** page in CTFd.
+- [ ] I know how to download a file and submit a flag.
+- [ ] I understand the safety rules.
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🔐 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 03 / 19**  ·  **CHALLENGE 01 / 08 · EXPLORE**
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2001)
+---
 
+# Challenge 01 of 08 — Secret Message
 
+**Suggested time:** 10 minutes  
+**Today's topic:** Decode a secret message
+
+## What are we learning?
+
+Learn how to read a code that moves letters along the alphabet. You will also learn why checking where a message came from matters.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| Caesar cipher | A simple code that moves every letter along the alphabet by the same amount. |
+| Channel | The route or label used for a recorded message. |
+| Verified | Checked against a trusted record. |
+
+### Try this easy example
+
+If a message shifts each letter two places forward, CAT becomes ECV. To read ECV, move each letter two places backward.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Find the correct radio message, then decode the information it contains.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
-> [!help]  
-> #🎉 Well Done!
-> # 🔐 Next Challenge: Suspicious Login
-> Congratulations on completing the previous challenge!
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!note] #📖 Instructions: Make sure you read all the instructions carefully before moving on to the next page.
-> #⏱️ Time Limit: You will have 10 minutes to complete this challenge.
-> # 🚀 When you're ready, proceed to the next page Challenge 2.
+🔐 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 04 / 19**  ·  **CHALLENGE 01 / 08 · INVESTIGATE**
 
-> [!help] #Good luck!
+---
 
+# Challenge 01 — Secret Message: Step-by-step instructions
 
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 10 minutes for this challenge, including the introduction page.
 
+## Step 1 — Open the challenge
+
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 01 — Secret Message**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
+
+### Files you will need
+
+| File | What it is for |
+|---|---|
+| `case_brief.txt` | The time and channel you need |
+| `channel_register.csv` | Which channels were approved |
+| `cipher_guide.txt` | How the letter shift works |
+| `intercepted_transmissions.csv` | The recorded secret messages |
+
+## Step 2 — Follow the investigation
+
+### Task 1 — Find the correct message
+
+Read the case brief. Look for the required time and channel. Compare them with the channel register and transmission list. Select a message only when both details match.
+
+### Task 2 — Read the code guide
+
+Open the cipher guide and find out how many places to move each letter.
+
+### Task 3 — Decode the message
+
+Move each coded letter backwards or forwards as the guide explains. Write down the two parts you decode.
+
+### Task 4 — Submit your answer
+
+Return to CTFd. Follow the exact answer format on the challenge page and submit your flag.
+
+## Expected result
+
+One selected transmission that matches the trusted record and two decoded message parts. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Why is it better to check the time and channel than to decode the first message you see?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> Look at the case brief before trying to decode any text.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2002)
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🕵️ **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 05 / 19**  ·  **CHALLENGE 02 / 08 · EXPLORE**
+
+---
+
+# Challenge 02 of 08 — Suspicious Login
+
+**Suggested time:** 12 minutes  
+**Today's topic:** Follow clues in computer records
+
+## What are we learning?
+
+Learn how to read a computer diary and link sign-ins to later actions without jumping to conclusions.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| Log | A computer diary showing what happened and when. |
+| Sign-in | The act of entering an account and password. |
+| Session ID | A label that connects activities from the same signed-in session. |
+
+### Try this easy example
+
+A log might show a failed sign-in at 9:00, a successful sign-in at 9:01, and a download at 9:02. You need matching account and session details before connecting them.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Find the sign-in and export activity that matches the investigation rules.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!note] #🎉 Excellent Work, Cyber Defender!
+🕵️ **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 06 / 19**  ·  **CHALLENGE 02 / 08 · INVESTIGATE**
 
-> [!note] #🕵️ Challenge 03: The Hidden Image Mystery
-> [!note] # 🔐 Metadata, File Fingerprints, and Hidden Messages
->>Think an image only contains what you can see? Think again!
+---
 
-> [!note] # 🖼️ Your Mission: Investigate three PNG images, examine their metadata, identify the file that matches a trusted fingerprint, and decode a hidden text note.
+# Challenge 02 — Suspicious Login: Step-by-step instructions
 
-> [!note] # 📖 Before You Begin: Carefully read all instructions before moving on to the next page.
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 12 minutes for this challenge, including the introduction page.
 
-> [!note] # ⏱️ Time Limit: You have 15-20 minutes to complete the challenge.
+## Step 1 — Open the challenge
 
-> [!note] #🚀 Ready to uncover the mystery? Head to the next page. Good luck!
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 02 — Suspicious Login**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
 
+### Files you will need
 
+| File | What it is for |
+|---|---|
+| `investigation_brief.txt` | Rules for deciding which activity matters |
+| `authentication.log` | A list of sign-ins and downloads |
+| `export_catalog.csv` | A list of the files and their importance |
+
+## Step 2 — Follow the investigation
+
+### Task 1 — Read the rules
+
+Open the investigation brief and underline the type of activity you are searching for.
+
+### Task 2 — Search the log
+
+Open authentication.log in Notepad. Use Ctrl+F to search for the account or event words mentioned in the brief.
+
+### Task 3 — Link the events
+
+Compare account names and session IDs. Check whether the sign-in and export belong to the same session.
+
+### Task 4 — Check the exported file
+
+Find the exported document in export_catalog.csv. Read its classification before deciding whether the event is suspicious.
+
+### Task 5 — Submit your answer
+
+Build the flag exactly as the CTFd challenge asks. Explain to a teammate which records support it.
+
+## Expected result
+
+A linked sign-in and export sequence that meets the investigation rules. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Why is a matching session ID useful when you investigate computer activity?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> Read the investigation brief first, then search the log for matching account names and session IDs.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2003)
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🖼️ **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 07 / 19**  ·  **CHALLENGE 03 / 08 · EXPLORE**
+
+---
+
+# Challenge 03 of 08 — Hidden Image
+
+**Suggested time:** 15 minutes  
+**Today's topic:** Find information stored inside a picture
+
+## What are we learning?
+
+Learn that an image can hold extra information and that a digital fingerprint can help you check which file is genuine.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| Metadata | Extra information saved in a file, such as a date or camera name. |
+| Digital fingerprint (SHA-256) | A long code used to check whether a file matches a recorded copy. |
+| Hexadecimal | A way of writing numbers that can also represent text. |
+
+### Try this easy example
+
+A photo may look normal but contain a camera name and a hidden note. Two matching-looking pictures can still be different files.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Find the picture that matches the trusted record, then read the hidden note.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!help] #🎉 Well Done!
+🖼️ **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 08 / 19**  ·  **CHALLENGE 03 / 08 · INVESTIGATE**
 
-> [!note] #📧 Next Challenge: Phishing Email Investigation
+---
 
-> [!note] #🔍 Can You Spot a Suspicious Email?
+# Challenge 03 — Hidden Image: Step-by-step instructions
 
->[!note] #Congratulations on completing the previous challenge!
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 15 minutes for this challenge, including the introduction page.
 
+## Step 1 — Open the challenge
 
->[!note] #🕵️ **Your Next Mission:** Become a cyber investigator! Examine three fictional emails, identify suspicious messages, and determine which email meets the investigation rules.
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 03 — Hidden Image**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
 
+### Files you will need
 
-> [!hint] #🛡️ **What You'll Investigate:**
-> ###- Suspicious requests for passwords and sensitive information.
-> ###- Differences between sender display names and actual email addresses.
-> ###- Email authentication results, including `DMARC=pass`.
-> ###- Verification using an independent list of approved services.
+| File | What it is for |
+|---|---|
+| `incident_card.txt` | Details of the picture you need |
+| `verified_capture_register.csv` | Trusted image details and digital fingerprint |
+| `poster_west.png` | Picture 1 |
+| `poster_north.png` | Picture 2 |
+| `poster_copy.png` | Picture 3 |
+| `metadata_inspector.html` | Offline tool for viewing image details |
 
-> [!knowledge] #📖 **Instructions:** Read all the instructions carefully before proceeding to the next page. **Do not click any suspicious links!**
-> ##⏱️ **Estimated Time:** 12-15 minutes.
+## Step 2 — Follow the investigation
 
-> [!knowledge]🚀 **Are you ready? Proceed to the next page and good luck!**
+### Task 1 — Read the request
 
+Open incident_card.txt. Note the required camera and time.
 
+### Task 2 — Inspect all images
+
+Open metadata_inspector.html in the browser. Choose each downloaded PNG image and compare its camera name, time and hidden note.
+
+### Task 3 — Check the digital fingerprint
+
+Compare the SHA-256 value with the verified register. If the inspector cannot calculate it, ask your teacher to show you the Windows file-hash check.
+
+### Task 4 — Decode the note
+
+Use the verified image only. Read the CaseID and AssetHex fields. Use the decoder or character table supplied with the activity to change the numbers into letters.
+
+### Task 5 — Submit your answer
+
+Use the flag format shown in CTFd. Ask a teammate why the chosen image is the trustworthy one.
+
+## Expected result
+
+One picture confirmed by the trusted digital fingerprint, plus its decoded note. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Why is looking at a picture not enough to prove it is the correct file?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> First match the camera and time; then check the digital fingerprint before decoding the note.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2004)
+📧 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 09 / 19**  ·  **CHALLENGE 04 / 08 · EXPLORE**
 
+---
+
+# Challenge 04 of 08 — Phishing Detective
+
+**Suggested time:** 12 minutes  
+**Today's topic:** Spot an email that tries to trick you
+
+## What are we learning?
+
+Learn how to recognise warning signs in email, and why checking an independent approved list is safer than trusting the sender name.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| Phishing | A message designed to trick you into sharing information or clicking a dangerous link. |
+| Sender | The email address a message claims to come from. |
+| Approved service | A website or tool your organisation has checked and allowed. |
+
+### Try this easy example
+
+“Your password expires in two minutes! Enter it here!” is a warning sign, especially if the request comes from a service your school has not approved.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Read three fictional emails safely and decide which one matches the warning rules.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
-> [!help]#🏆 Excellent Work, Cyber Investigator!
->
-> ## 🕵️ Challenge 05: The Hidden Web Flag
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!knowledge] #🌐 **What you see on a webpage isn't always the whole story!**
-> Somewhere inside an offline webpage, a hidden clue is waiting to be discovered.
+📧 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 10 / 19**  ·  **CHALLENGE 04 / 08 · INVESTIGATE**
 
-> [!help] #🔐 **Your Mission:**
-> ###- Inspect the webpage's HTML source code.
-> ###- Search for hidden clues in `<meta>` tags and HTML comments.
-> ###- Decode a secret message using Base64.
-> ###- Match the software build and release channel to the correct deployment record.
+---
 
-> [!note]#💡 **Remember:** Base64 is encoding, not encryption. A hidden message isn't necessarily a secure message!
-> ### 📖 **Before You Begin:** Carefully read all instructions before moving on to the next page.
-> ###⏱️ **Time Limit:** 12-15 minutes.
->
->
+# Challenge 04 — Phishing Detective: Step-by-step instructions
 
-> [!alert] #🚀 **Ready to reveal what's hiding behind the webpage? Head to the next page and good luck!**
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 12 minutes for this challenge, including the introduction page.
 
+## Step 1 — Open the challenge
 
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 04 — Phishing Detective**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
 
+### Files you will need
+
+| File | What it is for |
+|---|---|
+| `message_A.eml` | Email A |
+| `message_B.eml` | Email B |
+| `message_C.eml` | Email C |
+| `approved_services.csv` | List of approved services |
+| `triage_rules.txt` | Instructions for making your decision |
+
+## Step 2 — Follow the investigation
+
+### Task 1 — Read the rules
+
+Open triage_rules.txt and find the conditions for a suspicious email.
+
+### Task 2 — Compare all three emails
+
+Open each .eml file in a text editor. Look for requests for passwords, the email address and unusual instructions. Do not click links.
+
+### Task 3 — Check with the approved list
+
+Open approved_services.csv and check whether the named service is approved.
+
+### Task 4 — Decide carefully
+
+A line saying DMARC=pass is only an email-system check. It does not automatically mean the email is safe or approved.
+
+### Task 5 — Submit your answer
+
+Use the case ID and answer code required by the CTFd page. Explain the clues to your team.
+
+## Expected result
+
+One email decision supported by both the message and the approved-services list. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Would you give your password to an email just because the sender name looked familiar?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> Use both the email and the approved services list; do not rely on the sender name alone.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2005)
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🌐 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 11 / 19**  ·  **CHALLENGE 05 / 08 · EXPLORE**
+
+---
+
+# Challenge 05 of 08 — Hidden Web Flag
+
+**Suggested time:** 12 minutes  
+**Today's topic:** Look behind an offline webpage
+
+## What are we learning?
+
+Learn that a webpage contains hidden instructions and notes, and how to read a clue without needing to write code.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| HTML | Instructions that tell a browser what to show on a webpage. |
+| Page source | The text the browser reads to build the page. |
+| Base64 | A way of changing text into another text format; it is not a secret lock. |
+
+### Try this easy example
+
+A webpage might show “Welcome!” while its source contains an extra note. Looking at the page normally will not show every note.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Inspect a safe offline webpage, read a hidden clue and check the deployment records.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!note] #🏆 Excellent Work, Cyber Investigator!
+🌐 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 12 / 19**  ·  **CHALLENGE 05 / 08 · INVESTIGATE**
 
-> [!note] ##🕵️ Challenge 06: Network Detective
->> ## 🚨A Security Alert Is Hidden in the Network!
->> ### 🌐 Every packet tells a story. Can you uncover the suspicious activity?
->>> ###A fictional network recording contains important security alerts. Your mission is to examine the evidence and determine which open security case needs attention.
+---
 
-> [!knowledge] #🔐 Your Mission:
->> - Investigate network packets inside a PCAP file.
->> - Locate security alert messages within captured traffic.
->> - Identify the relevant alert and its priority.
->> - Check whether the associated case is still open.
->> - Select the appropriate security control using the response table.
+# Challenge 05 — Hidden Web Flag: Step-by-step instructions
 
-> [!knowledge] #💡 Remember: A high-priority alert does not necessarily mean its case is still open. 
->  Always check both the priority and case status!
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 12 minutes for this challenge, including the introduction page.
 
-> [!hint] #📖 Before You Begin: Carefully read all instructions before moving on to the next page.
+## Step 1 — Open the challenge
 
-⏱️ Time Limit: 14-18 minutes.
-🚀 Ready to follow the digital evidence? Head to the next page and good luck!
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 05 — Hidden Web Flag**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
 
+### Files you will need
 
+| File | What it is for |
+|---|---|
+| `campus_portal.html` | The offline training webpage |
+| `web_inspection_guide.txt` | A guide to finding hidden notes |
+| `deployment_audit.csv` | A table of software releases and their review status |
 
+## Step 2 — Follow the investigation
+
+### Task 1 — Open the practice webpage
+
+Double-click campus_portal.html. It should open in your browser even without the internet.
+
+### Task 2 — Look at the page source
+
+Use Ctrl+U or right-click and select View Page Source. Use Ctrl+F to find the note described in web_inspection_guide.txt.
+
+### Task 3 — Decode the clue
+
+Read the Base64 text in the correct note. Use a teacher-approved decoder to turn it into readable words. You do not need to write code.
+
+### Task 4 — Check the audit table
+
+Open deployment_audit.csv. Match the decoded build and channel, then check whether the relevant record meets the rules.
+
+### Task 5 — Submit your answer
+
+Follow the flag instructions in CTFd; do not guess from the first line of HTML you find.
+
+## Expected result
+
+A decoded note that matches the correct entry in the deployment table. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Why is Base64 not a safe place to hide a real password?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> The hidden note may be inside a meta tag, which you can find using View Page Source.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2006)
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+📡 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 13 / 19**  ·  **CHALLENGE 06 / 08 · EXPLORE**
+
+---
+
+# Challenge 06 of 08 — Network Detective
+
+**Suggested time:** 15 minutes  
+**Today's topic:** Investigate clues in network traffic
+
+## What are we learning?
+
+Learn that computers exchange small packets of data and that a recorded security alert needs to be checked carefully.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| Packet | One small piece of information travelling across a computer network. |
+| PCAP | A saved recording of network packets. |
+| Alert | A message that something may need attention. |
+
+### Try this easy example
+
+A high-priority alert marked CLOSED may already have been dealt with. An alert marked OPEN needs a different decision. Always read both labels.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Find the alert that matches the case rules and choose the right response.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!knowledge] #🏆 Excellent Work, Cyber Investigator!
-> #🕵️ Challenge 07: Web Security
+📡 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 14 / 19**  ·  **CHALLENGE 06 / 08 · INVESTIGATE**
 
+---
 
-> [!help] #🚨 Access Granted... But Should It Be?
-> #🔐 Just because someone can open a report doesn't mean they should be allowed to see it!
->> ###A training simulator is making access decisions, but one of them is incorrect. Can you discover the missing security check?
+# Challenge 06 — Network Detective: Step-by-step instructions
 
-> [!help] #🔎 Your Mission:
->> ###- Investigate how websites verify user identities and permissions.
->> ### - Examine the access rights of visitors, staff and auditors.
->> ### - Review simulated ALLOW and DENY decisions.
->> ### - Compare the results against the official access policy.
->> ### - Identify the incorrect decision and uncover the missing authorisation check.
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 15 minutes for this challenge, including the introduction page.
 
-> [!knowledge] #💡 Remember: Authentication confirms who you are. Authorisation determines what you are allowed to access.
->### 📖 Before You Begin: Carefully read all instructions before moving on to the next page.
->### ⏱️ Time Limit: 13–16 minutes.
+## Step 1 — Open the challenge
 
-> [!help] #🚀 Ready to uncover the access control mistake? Head to the next page and good luck!
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 06 — Network Detective**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
 
+### Files you will need
 
+| File | What it is for |
+|---|---|
+| `network_investigation_brief.txt` | Which kind of alert you need |
+| `incident_capture.pcap` | Fictional network recording |
+| `pcap_reader.py` | Prepared tool to read the recording |
+| `case_register.csv` | Case status and priority |
+| `response_matrix.csv` | What action matches each kind of event |
 
+## Step 2 — Follow the investigation
+
+### Task 1 — Read the brief
+
+Open network_investigation_brief.txt and note the conditions to look for.
+
+### Task 2 — Read the packet recording
+
+If Wireshark is installed, open incident_capture.pcap there. Otherwise ask your teacher to run the provided pcap_reader.py helper. You do not need to write Python.
+
+### Task 3 — Find alert messages
+
+Look for the alert entries. Write down their case IDs and event types.
+
+### Task 4 — Check the cases
+
+Compare every alert with case_register.csv. Identify which one meets the required status and priority.
+
+### Task 5 — Choose a response
+
+Use response_matrix.csv to find the response code for that event type; then submit the flag in CTFd.
+
+## Expected result
+
+One alert, its current case status and the response that matches the event. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Why should you read both the priority and the status of a security alert?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> The alert is only the first clue. Check whether its case is still open.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2007)
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🛡️ **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 15 / 19**  ·  **CHALLENGE 07 / 08 · EXPLORE**
 
+---
+
+# Challenge 07 of 08 — Web Security
+
+**Suggested time:** 15 minutes  
+**Today's topic:** Who should be allowed to open a report?
+
+## What are we learning?
+
+Learn the difference between proving who someone is and deciding which documents they may open.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| Authentication | Checking who someone is, like signing in. |
+| Authorisation | Checking what that person is allowed to see or do. |
+| Access rule | A written rule describing who may open which document. |
+
+### Try this easy example
+
+A visitor may be allowed to read a public notice but not a staff-only report. Knowing the report number does not give them permission.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Find the incorrect permission decision in a harmless offline training viewer.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
-> [!help] # 🏆 Congratulations, Cyber Investigator!
->> ## 🚨 Challenge 08: The Final Cyber Mystery
->>> ### 🕵️ One Final Case. Multiple Clues. Can You Solve It?
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
-> [!hint]#🔐 **Everything you've learned has prepared you for this moment!**
->>## A fictional cybersecurity incident has left clues scattered across several documents and security records.
->> Your mission is to bring the evidence together, identify the case requiring investigation, and uncover the correct response action.
+🛡️ **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 16 / 19**  ·  **CHALLENGE 07 / 08 · INVESTIGATE**
 
-> [!knowledge] #🔎 **Your Final Mission:**
->> - 🔗 **Connect the Evidence:** Correlate information from multiple sources.
->> - 🌐 **Investigate DNS Activity:** Identify observed and blocked DNS lookups.
->> - 🆔 **Follow the Case ID:** Match the same case across different records.
->> - 🚨 **Assess the Threat:** Determine which open, high-priority case requires attention.
->> - 🔓 **Decode the Response:** Reveal a Base64-encoded security action.
+---
 
-> [!note]##💡 **Investigator's Tip:** Not every suspicious event is an active threat. Check the evidence, case status and priority before making your decision.
-> 📖 **Before You Begin:** Read all instructions carefully before moving on to the next page.
-> ⏱️ **Time Limit:** 18–22 minutes.
+# Challenge 07 — Web Security: Step-by-step instructions
 
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 15 minutes for this challenge, including the introduction page.
 
-> [!help] ##🚀 **This is your final mission. Are you ready to solve the mystery? Head to the next page and good luck!**
+## Step 1 — Open the challenge
 
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 07 — Web Security**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
 
+### Files you will need
+
+| File | What it is for |
+|---|---|
+| `case_browser_offline.html` | Training webpage showing access decisions |
+| `request_trace.csv` | What happened when different people requested reports |
+| `access_policy.csv` | What should have been allowed or denied |
+| `access_control_guide.txt` | Explanation of the access rules |
+
+## Step 2 — Follow the investigation
+
+### Task 1 — Read the policy
+
+Open access_policy.csv. Note what visitors, staff and auditors are allowed to see.
+
+### Task 2 — Open the training webpage
+
+Double-click case_browser_offline.html to view the fictional access decisions.
+
+### Task 3 — Compare decisions with rules
+
+Open request_trace.csv. For each request, compare its role and report type with the policy. Mark ALLOW or DENY as expected or unexpected.
+
+### Task 4 — Find the mistake
+
+Identify the report that was allowed when the policy says it should be denied. Read access_control_guide.txt to understand which check is missing.
+
+### Task 5 — Submit your answer
+
+Use the required report number and missing-control name in the CTFd flag.
+
+## Expected result
+
+One permission mistake supported by both a recorded result and an access rule. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** What is the difference between signing in and having permission to see a file?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> Look for one request that received ALLOW even though the independent policy says DENY.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
 ===
 
-!INSTRUCTIONS [](https://raw.githubusercontent.com/ArashUNSW/NYSF-CTF/refs/heads/main/Challenge%2008)
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🧩 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 17 / 19**  ·  **CHALLENGE 08 / 08 · EXPLORE**
+
+---
+
+# Challenge 08 of 08 — Final Cyber Mystery
+
+**Suggested time:** 19 minutes  
+**Today's topic:** Put all your investigation skills together
+
+## What are we learning?
+
+Learn how investigators bring together several records before deciding what action to take.
+
+### Three words to know
+
+| Word | What it means |
+|---|---|
+| DNS | An internet address book that helps computers find websites. |
+| Case ID | A number or label that links records about one event. |
+| Incident response | The steps a team chooses after investigating a possible security problem. |
+
+### Try this easy example
+
+A suspicious website request that was blocked is different from one that was allowed. A HIGH case that is CLOSED is different from one that is still OPEN.
+
+> [!Note]
+> This is a **practice example**. It is not the correct answer to the challenge.
+
+## Your mission
+
+Combine clues from several documents to identify the case that needs attention.
+
+To finish, you will read the training files, compare the clues and submit one flag on the CTFd website. You do not need to write your own programs.
+
+## Before you begin
+
+- [ ] I have signed in to Windows and CTFd.
+- [ ] I can open the **Challenges** page.
+- [ ] I understand today's three key words.
+
+> [!Help]
+> **Ready?** Select **Next** to see the files and investigation steps for this challenge.
 ===
 
-#End of the Game
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
 
+🧩 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 18 / 19**  ·  **CHALLENGE 08 / 08 · INVESTIGATE**
 
+---
 
+# Challenge 08 — Final Cyber Mystery: Step-by-step instructions
+
+**Where to work:** On the **Windows_NYSF_Client** computer, using its browser, Notepad and the supplied training tools.  
+**Suggested time:** 19 minutes for this challenge, including the introduction page.
+
+## Step 1 — Open the challenge
+
+1. In CTFd, select **Challenges**.
+2. Open **Challenge 08 — Final Cyber Mystery**.
+3. Read the question and download the files attached to it.
+4. Open files from your **Downloads** folder, or extract the ZIP if one is supplied.
+
+### Files you will need
+
+| File | What it is for |
+|---|---|
+| `final_case_bundle.zip` | ZIP package containing all the final clues |
+| `START_HERE.md` | Instructions inside the ZIP |
+| `incident_notes.txt` | Computer or website being investigated |
+| `dns_traffic.csv` | Website lookups and blocked results |
+| `evidence_index.csv` | Case priority and status |
+| `encoded_responses.txt` | Response actions written in Base64 |
+
+## Step 2 — Follow the investigation
+
+### Task 1 — Unzip the evidence
+
+Download final_case_bundle.zip. Right-click it and choose Extract All. Open START_HERE.md first.
+
+### Task 2 — Find the website or hostname
+
+Read incident_notes.txt and write down the exact name you are investigating.
+
+### Task 3 — Match the network evidence
+
+In dns_traffic.csv find records with the same hostname. Check whether the lookup was observed or blocked.
+
+### Task 4 — Check the case status
+
+Open evidence_index.csv. Match case IDs and find the one that meets all the instructions, including its priority and whether it is still open.
+
+### Task 5 — Read the response
+
+Find that case ID in encoded_responses.txt and decode only its Base64 response using the teacher-approved method.
+
+### Task 6 — Submit your final answer
+
+Build the flag exactly as the CTFd challenge requires. Explain to your teammates how at least two files support your decision.
+
+## Expected result
+
+One case decision supported by the website record, case register and response note. You should be able to explain to a teammate why the evidence supports your answer.
+
+## Quick check
+
+**Question:** Why should you check several evidence files before deciding that a case needs action?
+
+Write one sentence in your notes explaining your answer.
+
+> [!Hint]
+> Do not choose a case from one file. Match its hostname, network result, priority and status.
+
+> [!Help]
+> **If you get stuck:** Ask a teammate, reread the question, and open **Hint 1** in CTFd. Ask your teacher for help with a file or program. It is okay to move on and return later.
+
+## Before moving to the next challenge
+
+- [ ] I looked at the training files.
+- [ ] I checked my conclusion against the evidence.
+- [ ] I submitted the flag in CTFd (or recorded where I got stuck).
+- [ ] I can explain one new thing I learned.
+===
+
+**🟨 UNSW CANBERRA  |  CANBERRA SCHOOL OF PROFESSIONAL STUDIES**
+
+🏆 **NYSF CYBER CHALLENGE 2027**  ·  **PAGE 19 / 19**  ·  **YOU DID IT!**
+
+---
+
+# Final page — Congratulations, Cyber Investigators!
+
+**You did it! 🎉**
+
+Congratulations on completing the **NYSF Cyber Challenge 2027**!
+
+You have practised the kind of careful thinking that cybersecurity investigators use: reading evidence, asking questions, comparing sources, working with your team and explaining your decisions.
+
+## Look at what you have learned
+
+- How to decode a simple secret message.
+- How computer records can help explain suspicious activity.
+- How images and emails can contain important clues.
+- How to inspect a webpage safely and understand network alerts.
+- How permissions protect private information.
+- How to bring several clues together to investigate an incident.
+
+**Remember:** You do not need to solve every puzzle on your first attempt to be a good investigator. Asking questions and checking evidence are valuable skills.
+
+## Tell us what you thought
+
+Discuss these three questions with your team or teacher:
+
+1. Which challenge was the most interesting, and why?
+2. What surprised you about cybersecurity?
+3. What would you like to learn next?
+
+## About Canberra School of Professional Studies (CSPS)
+
+**UNSW Canberra — Canberra School of Professional Studies** brings together teaching, research and real-world experience. Its learning activities encourage people to solve practical problems, explore new technologies and work with others.
+
+Interested in future study and professional learning? Find out more here:
+
+[UNSW Canberra — Canberra School of Professional Studies](https://www.unsw.edu.au/canberra/about-us/our-schools/professional-studies)
+
+## A big thank-you
+
+Thank you for bringing curiosity, teamwork and creative thinking to the NYSF Cyber Challenge.
+
+*Challenge developed by Dr Arash Mahboubi, Dr Maryam Shahsavari, Dr Josephine Dwan, Dr Immaculate Motsi, Dr Marwa Keshk and Ms Erica Zhu.*
+
+> [!Note]
+> Your teacher will explain when to stop the lab. You can now close the practice files and sign out of your competition account.
+
+**Congratulations, and keep exploring cybersecurity!**
