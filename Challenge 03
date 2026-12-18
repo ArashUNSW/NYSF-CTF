@@ -1,0 +1,212 @@
+# Challenge 03 - Hidden Image: Examine Metadata and Check a File's Fingerprint
+
+## Estimated Time
+
+15–20 minutes
+
+---
+
+## Lab Purpose
+
+Learn that an image can contain **information you cannot see in the picture**. You will inspect metadata in three PNG images and check which file matches a trusted fingerprint before decoding a hidden text note.
+
+## Learning Objectives
+
+- Explain **metadata** in simple terms.
+- Recognise that a copied image can contain copied or changed metadata.
+- Explain the purpose of a **SHA-256 hash**.
+- Compare file details with an independent register.
+- Decode a short message written as **hexadecimal ASCII**.
+
+---
+
+## Learn - Files can contain extra information
+
+**Metadata** is information about a file. A photo might include the name of a camera, when the image was captured, or a note added by software. You might not see these details when simply opening the photo.
+
+A **hash** is like a digital fingerprint. SHA-256 is a method that calculates a long sequence of letters and numbers from the *whole file*. If the file changes, its calculated hash is expected to change.
+
+**Important:** A matching hash supports the claim that a file is the same as the one previously recorded. It does not prove that the original camera or its metadata was truthful.
+
+### Warm-up - What is hexadecimal ASCII?
+
+Computers often store characters as numbers. In **hexadecimal** (base 16), the byte sequence below represents the letters CAT:
+
+```text
+43 41 54  →  CAT
+```
+
+You will use the same idea to decode a different word in the challenge.
+
+---
+
+## Scenario
+
+Three PNG images were collected during a fictional training investigation. Some files claim to have the same camera name and capture time. Only one matches the trusted fingerprint record.
+
+## Where to Work
+
+Use a browser and the supplied `metadata_inspector.html`. If it cannot calculate hashes, use a **Windows PowerShell** or **Ubuntu Terminal** method described below. Only the downloaded images are needed; there is no real camera or network.
+
+## Required Evidence
+
+| File | Purpose |
+|---|---|
+| `incident_card.txt` | What image the investigator is looking for |
+| `verified_capture_register.csv` | Independent camera/time/hash evidence |
+| `poster_west.png`, `poster_north.png`, `poster_copy.png` | Three images to compare |
+| `metadata_inspector.html` | Offline viewer for the images and their stored information |
+
+---
+
+# Task 1 - Open the Case Brief and Images
+
+1. In CTFd, select **Challenges → 03 — Hidden Image**.
+2. Download all six files.
+3. Read `incident_card.txt` and identify the **camera** and **capture time** you are looking for.
+4. Open all three PNG images to confirm they are available.
+5. Do not decide which file is correct based on the picture alone.
+
+### Notes template
+
+```text
+Target camera:
+Target capture time (UTC):
+Image filenames:
+```
+
+---
+
+# Task 2 - Inspect the Image Metadata
+
+1. Double-click `metadata_inspector.html` to open it in your browser.
+2. Use the file chooser or drag-and-drop area shown by the page to load one image.
+3. Look for fields such as **CaseID**, camera name, capture time and **AssetHex**.
+4. Repeat for the other two images.
+5. Make a small comparison table.
+
+| Image | Camera matches? | Time matches? | Hash checked? |
+|---|---|---|---|
+| `poster_west.png` | | | |
+| `poster_north.png` | | | |
+| `poster_copy.png` | | | |
+
+> [!alert]
+> A matching camera name and time is **not yet enough**. Someone could copy or edit those details.
+
+---
+
+# Task 3 - Check the SHA-256 Fingerprints
+
+1. Open `verified_capture_register.csv`.
+2. Locate the entry for the target camera and time.
+3. Find its **approved SHA-256** value.
+4. Compare that value with the hash calculated for each of the three images.
+5. If the inspector displays no hash, use one of the optional commands below.
+
+### Optional - Windows PowerShell (run in the folder containing the images)
+
+### Student Input - Copy or Type
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\poster_west.png
+Get-FileHash -Algorithm SHA256 .\poster_north.png
+Get-FileHash -Algorithm SHA256 .\poster_copy.png
+```
+
+### Optional - Ubuntu Terminal (run in the folder containing the images)
+
+### Student Input - Copy or Type
+
+```bash
+sha256sum poster_*.png
+```
+
+> [!note]
+> If you do not know how to open a terminal in the correct folder, ask your instructor. You can complete the investigation using any method that gives the same SHA-256 values.
+
+### Expected Result
+
+Only one image should match the target **camera, time and approved SHA-256** together.
+
+### Notes template
+
+```text
+Trusted SHA-256 (from register):
+Selected image filename:
+Calculated SHA-256:
+Does it match exactly? Yes / No
+```
+
+---
+
+# Task 4 - Decode the Hidden Metadata Note
+
+1. Use the **verified** image—not the first one that looks right.
+2. Read the `CaseID` metadata field.
+3. Read its `AssetHex` field, which contains space-separated hexadecimal bytes.
+4. Convert each byte to its ASCII character (your instructor can provide an ASCII table).
+5. Join the resulting letters into a word.
+6. Record the decoded text and which image it came from.
+
+### Optional - Python example to understand hex (practice only)
+
+```python
+bytes.fromhex('43 41 54').decode('ascii')
+```
+
+This example gives `CAT`, not the challenge's answer. If you use Python with the challenge, replace only the hex digits with the `AssetHex` value you **actually found**.
+
+---
+
+# Task 5 - Build and Submit the Flag
+
+### Student Input - Copy or Type (format only)
+
+```text
+NYSF{CASEID_WORD}
+```
+
+1. Replace `CASEID` with the value from the verified image.
+2. Replace `WORD` with your decoded ASCII word.
+3. Use uppercase letters and an underscore.
+4. Submit the flag in CTFd.
+
+---
+
+## Validation Checklist
+
+- [ ] I examined **all three** images.
+- [ ] I found the target camera and time in the case brief.
+- [ ] I checked the independent SHA-256 register.
+- [ ] I selected an image using **three checks**, not metadata alone.
+- [ ] I decoded `AssetHex` from the selected file.
+- [ ] I joined the case ID and word using the requested format.
+
+## Troubleshooting
+
+**The offline inspector opens but does not hash the file.** Browser permissions can vary. Use PowerShell `Get-FileHash` or Ubuntu `sha256sum` instead.
+
+**Two images show the same camera and time.** This is intentional. Compare the **entire SHA-256 string**.
+
+**My hex translation makes no sense.** Check spaces, each two-character byte and whether you used the verified file's `AssetHex` field.
+
+**My PNG has a different appearance than expected.** Filename and visual appearance do not replace a trustworthy hash match.
+
+---
+
+## Knowledge Check
+
+1. What is metadata?
+2. Why can metadata be misleading?
+3. What does SHA-256 calculate?
+4. Why do we compare a hash against a separately recorded trusted value?
+5. What is the difference between hexadecimal encoding and encryption?
+
+## Summary
+
+You used **metadata to find a candidate**, then a **hash to check its integrity**, and finally decoded a note. Real investigations often combine several checks rather than trusting a single field.
+
+## Deliverables
+
+Your team's selected image filename, a recorded hash comparison, the decoded note, an evidence explanation and the CTFd submission result.
